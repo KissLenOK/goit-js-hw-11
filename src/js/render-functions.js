@@ -4,7 +4,7 @@ import 'glightbox/dist/css/glightbox.min.css';
 const list = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
 
-const lightbox = new GLightbox({ selector: '.gallery-link' });
+const lightbox = new GLightbox({ selector: '.gallery-link', loop: true });
 
 export function createGallery(images) {
   const markup = images
@@ -19,7 +19,7 @@ export function createGallery(images) {
         downloads,
       }) =>
         `<li class="gallery-item">
-        <a class="gallery-link" href="${largeImageURL}">
+        <a class="gallery-link" href="${largeImageURL}" data-description="${tags}">
             <img
                 class="gallery-image"
                 src="${webformatURL}"
